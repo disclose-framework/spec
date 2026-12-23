@@ -135,7 +135,7 @@ This example shows six Core Commerce signals computed from a platform API by a t
       "refresh_frequency": "daily",
       "next_expected_refresh": "2026-03-02T00:00:00Z",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -151,7 +151,7 @@ This example shows six Core Commerce signals computed from a platform API by a t
       "refresh_frequency": "daily",
       "next_expected_refresh": "2026-03-02T00:00:00Z",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -167,7 +167,7 @@ This example shows six Core Commerce signals computed from a platform API by a t
       "refresh_frequency": "daily",
       "next_expected_refresh": "2026-03-02T00:00:00Z",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -183,7 +183,7 @@ This example shows six Core Commerce signals computed from a platform API by a t
       "refresh_frequency": "daily",
       "next_expected_refresh": "2026-03-02T00:00:00Z",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -199,7 +199,7 @@ This example shows six Core Commerce signals computed from a platform API by a t
       "refresh_frequency": "daily",
       "next_expected_refresh": "2026-03-02T00:00:00Z",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -212,7 +212,7 @@ This example shows six Core Commerce signals computed from a platform API by a t
       "refresh_frequency": "daily",
       "next_expected_refresh": "2026-03-02T00:00:00Z",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -268,7 +268,7 @@ Manual snapshots may be used for testing, validation, onboarding, or demonstrati
       "generated_at": "2026-03-01T00:00:00Z",
       "refresh_frequency": "none",
       "source_of_record": "shopify_api",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "reported_by": "merchant",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
@@ -352,7 +352,7 @@ Agents treat signals differently depending on `attestation_level`.
 The merchant publishes the value with no third-party computation or signature. Agents should surface it as merchant-reported and weight it accordingly.
 
 **Computed (`computed`)**  
-The value was pulled from a platform API and calculated by a third-party tool, such as Sure Signal from Shopify API data. It is harder to manipulate than merchant-entered data, but carries no Signatory accountability.
+The value was pulled from a platform API and calculated by a third-party tool, such as a reporting tool working from Shopify API data. It is harder to manipulate than merchant-entered data, but carries no Signatory accountability.
 
 **Signatory-attested (`signatory`)**  
 An authorized Signatory with direct access to source data cryptographically signs the signal. The Signatory is accountable only for the specific signed signals within its authorized scope.
@@ -394,7 +394,7 @@ For agents that browse pages rather than querying files directly, merchants may 
     "window_end": "2026-02-28",
     "generated_at": "2026-03-01T00:00:00Z",
     "source_of_record": "shopify_api",
-    "computed_by": "sure_signal",
+    "computed_by": "example_tool",
     "attestation_level": "computed",
     "methodology_version": "core-commerce-v0.1"
   }

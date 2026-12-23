@@ -174,7 +174,7 @@
       "observation_window_days": 90,
       "source": "shopify_api",
       "reported_by": "merchant",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "attestation": null
     },
@@ -183,7 +183,7 @@
       "observation_window_days": 90,
       "source": "shopify_api",
       "reported_by": "merchant",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "attestation": null
     },
@@ -192,7 +192,7 @@
       "observation_window_days": 90,
       "source": "shopify_api",
       "reported_by": "merchant",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "attestation": null
     },
@@ -201,7 +201,7 @@
       "observation_window_days": 90,
       "source": "shopify_api",
       "reported_by": "merchant",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "attestation": null
     },
@@ -249,7 +249,7 @@
       "observation_window_days": 90,
       "source": "shopify_api",
       "reported_by": "merchant",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "attestation": null
     },

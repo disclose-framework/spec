@@ -85,7 +85,7 @@ Every signal in a disclosure document carries an `attestation_level` field decla
 | `attestation_level` | Meaning |
 |---|---|
 | `none` | Merchant self-reported. No third-party computation or signature. Agents SHOULD weight accordingly. |
-| `computed` | Pulled from a source system or platform API and calculated by a third-party tool or computed publisher, for example Sure Signal from Shopify API data. Not cryptographically signed. Harder to manipulate than merchant-entered data, but carries no Signatory accountability. |
+| `computed` | Pulled from a source system or platform API and calculated by a third-party tool or computed publisher, for example a reporting tool working from Shopify API data. Not cryptographically signed. Harder to manipulate than merchant-entered data, but carries no Signatory accountability. |
 | `signatory` | Cryptographically signed by an authorized Signatory with direct access to source data or a defined verification method. The Signatory is accountable for the signed signal within its authorized scope. |
 
 Agents SHOULD use `attestation_level` as a primary signal weighting input before evaluating the value itself.
@@ -364,7 +364,7 @@ All disclosure attributes exist in the `disclose:` namespace. Each attribute is 
 | `next_expected_refresh` | string | Recommended for automated Core signals | RFC 3339 timestamp of when the signal is next expected to refresh. |
 | `reported_by` | string | Yes | Who reported this value: `merchant`, a computed publisher identifier, or the Signatory domain. |
 | `source_of_record` | string | Recommended | Platform, API, or system from which the underlying data was retrieved, for example `shopify_api`. |
-| `computed_by` | string | Required for `computed` | Tool or service that computed the value, for example `sure_signal`. |
+| `computed_by` | string | Required for `computed` | Tool or service that computed the value, for example `example_tool`. |
 | `attestation_level` | string | Yes | One of: `none`, `computed`, `signatory`. |
 | `methodology_version` | string | For Core signals | Methodology used to calculate the signal, for example `core-commerce-v0.1`. |
 | `sample_size_band` | string | Recommended for rate metrics | Qualifying event count band, for example `100-500`, `500-1000`, or `1000-5000`. Exact sample size MAY be omitted to avoid exposing precise transaction volume. |
@@ -966,8 +966,8 @@ The following example represents a computed publisher disclosure generated from 
       "generated_at": "2026-05-14T00:00:00Z",
       "next_expected_refresh": "2026-05-15T00:00:00Z",
       "source_of_record": "shopify_api",
-      "reported_by": "sure_signal",
-      "computed_by": "sure_signal",
+      "reported_by": "example_tool",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "attestation": null
@@ -981,8 +981,8 @@ The following example represents a computed publisher disclosure generated from 
       "generated_at": "2026-05-14T00:00:00Z",
       "next_expected_refresh": "2026-05-15T00:00:00Z",
       "source_of_record": "shopify_api",
-      "reported_by": "sure_signal",
-      "computed_by": "sure_signal",
+      "reported_by": "example_tool",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "attestation": null
@@ -996,8 +996,8 @@ The following example represents a computed publisher disclosure generated from 
       "generated_at": "2026-05-14T00:00:00Z",
       "next_expected_refresh": "2026-05-15T00:00:00Z",
       "source_of_record": "shopify_api",
-      "reported_by": "sure_signal",
-      "computed_by": "sure_signal",
+      "reported_by": "example_tool",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "attestation": null
@@ -1011,8 +1011,8 @@ The following example represents a computed publisher disclosure generated from 
       "generated_at": "2026-05-14T00:00:00Z",
       "next_expected_refresh": "2026-05-15T00:00:00Z",
       "source_of_record": "shopify_api",
-      "reported_by": "sure_signal",
-      "computed_by": "sure_signal",
+      "reported_by": "example_tool",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "attestation": null
@@ -1026,8 +1026,8 @@ The following example represents a computed publisher disclosure generated from 
       "generated_at": "2026-05-14T00:00:00Z",
       "next_expected_refresh": "2026-05-15T00:00:00Z",
       "source_of_record": "shopify_api",
-      "reported_by": "sure_signal",
-      "computed_by": "sure_signal",
+      "reported_by": "example_tool",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "attestation": null
@@ -1037,8 +1037,8 @@ The following example represents a computed publisher disclosure generated from 
       "unit": "days",
       "generated_at": "2026-05-14T00:00:00Z",
       "source_of_record": "shopify_api",
-      "reported_by": "sure_signal",
-      "computed_by": "sure_signal",
+      "reported_by": "example_tool",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "disclose:platform_seller_tenure_platform": "shopify",
@@ -1200,7 +1200,7 @@ The maintainer SHOULD publish a transition plan describing the proposed working 
 
 The Disclose Framework may have commercial implementations, including products operated by Disclose Labs or affiliated entities. These implementations do not define conformance and receive no privileged status under the specification.
 
-All implementations, including Sure Signal or any other Disclose Labs product, MUST conform to the same schema, methodology, freshness, validation, and registry rules as any third-party implementation.
+All implementations, including any Disclose Labs product, MUST conform to the same schema, methodology, freshness, validation, and registry rules as any third-party implementation.
 
 Disclose Labs may maintain commercial implementations of the Framework, but those implementations do not control the Framework, the Core Commerce Profile, the Signatory Registry, or the definition of Disclose compatibility.
 
@@ -1353,7 +1353,7 @@ The following changes MUST result in a new MAJOR version: removing or renaming e
 | Benchmark Reference | An optional object within a Signatory attestation providing vertical or category-level signal distributions derived from the Signatory's merchant portfolio. Intended to give agents interpretive context, not a score. |
 | Conformance Class | A defined implementation role, such as Disclose Publisher, Disclose Computed Publisher, Disclose Signatory, or Disclose Agent Consumer. |
 | Data Minimization | The principle that disclosure documents and attestation payloads should include only aggregate operating signals and verification metadata necessary for agent interpretation. |
-| Computed Publisher | A tool or service that calculates disclosed signals from a source of record without cryptographic Signatory accountability, for example Sure Signal computing Shopify API-derived signals. |
+| Computed Publisher | A tool or service that calculates disclosed signals from a source of record without cryptographic Signatory accountability, for example a reporting tool computing signals from the Shopify API. |
 | Core Commerce Profile | The first standard Disclose profile for agentic commerce. Version 0.1 defines seven optional merchant operating signals. Merchants may disclose any subset. |
 | Core Coverage | A descriptive count of how many Core Commerce signals are present in a disclosure document. Core coverage is not a score, badge, ranking, certification, endorsement, or recommendation. |
 | Disclosure Document | The JSON document published by a merchant at `/.well-known/disclose`. |

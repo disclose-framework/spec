@@ -129,7 +129,7 @@ A minimal computed disclosure document can contain a single Core Commerce signal
       "next_expected_refresh": "2026-05-30T00:00:00Z",
       "source_of_record": "shopify_api",
       "reported_by": "merchant",
-      "computed_by": "sure_signal",
+      "computed_by": "example_tool",
       "attestation_level": "computed",
       "methodology_version": "core-commerce-v0.1",
       "attestation": null
